@@ -1,0 +1,199 @@
+﻿/* Mobile website layout; desktop presentation remains unchanged. */
+.mobile-bottom-nav { display: none; }
+@media (max-width: 900px) {
+  html { scroll-padding-top: 140px; }
+  section[id] { scroll-margin-top: 24px; }
+  .site-header .header-main { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 14px 0 10px; gap: 12px; }
+  .site-header .brand { padding-right: 52px; justify-self: start; }
+  .site-header .brand strong { font-size: 26px; }
+  .site-header .brand small { font-size: 11px; margin-top: 3px; }
+  .site-header .brand-icon svg { width: 40px; height: 40px; }
+  .site-header .header-specialties { display: flex; width: 100%; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; border: 0; padding: 0 0 4px; gap: 8px; font-size: 11px; scrollbar-width: thin; }
+  .header-specialties a { padding: 7px 10px; border-radius: 20px; background: #edf8f5; flex-shrink: 0; }
+  .header-specialties a + a::before { content: none; }
+  .site-header .header-actions { display: none; }
+  .site-header .navbar { min-height: 0; padding: 0; border: 0; }
+  .site-header .menu-toggle { position: absolute; top: 16px; right: 4%; display: grid; place-items: center; width: 44px; height: 44px; padding: 10px; border-radius: 12px; background: #e9f7f3; }
+  .site-header .nav-links { top: 100%; max-height: calc(100dvh - 210px); overflow-y: auto; padding: 16px 4%; gap: 5px; border-top: 1px solid #e0eeeb; }
+  .site-header .nav-links > a, .site-header .dropdown-trigger { min-height: 46px; padding: 12px; border-radius: 8px; font-size: 15px; width: 100%; }
+  .site-header .nav-links > a.active { background: #e9f7f3; }
+  .site-header .dropdown-menu { position: static; width: 100%; box-shadow: none; margin: 5px 0; }
+  .site-header .dropdown-menu a { min-height: 44px; }
+}
+@media (max-width: 700px) {
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  body:has(.demo-admin) { padding-bottom: 0; }
+  .container { width: calc(100% - 36px); }
+  .section { padding: 52px 0; }
+  .section-heading { margin-bottom: 28px; }
+  .section-heading h2 { font-size: clamp(27px, 7vw, 34px); line-height: 1.25; }
+  .section-heading p, .about-copy p { font-size: 15px; line-height: 1.8; }
+  .eyebrow { font-size: 11px; letter-spacing: 1.4px; margin-bottom: 14px; }
+  .hero-reference .hero-grid { padding-top: 32px; gap: 24px; }
+  .hero-reference h1 { font-size: clamp(32px, 8.8vw, 44px); letter-spacing: -.5px; }
+  .hero-reference .hero-content > p { font-size: 15px; line-height: 1.75; }
+  .hero-buttons { gap: 10px; margin-top: 22px; }
+  .hero-buttons .btn { flex: 1 1 160px; justify-content: center; font-size: 13px; padding: 14px 12px; min-height: 48px; }
+  .hero-reference .hero-trust { gap: 12px; font-size: 11px; margin-top: 24px; }
+  .hero-reference .hero-visual { margin-inline: -18px; }
+  .department-grid, .treatment-grid, .facilities-grid, .testimonial-grid, .clinic-gallery-grid, .about-values-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .department-grid, .treatment-grid, .facilities-grid, .testimonial-grid, .clinic-gallery-grid { gap: 20px; }
+  .department-card { min-height: 0; }
+  .department-card h3 { font-size: 24px; }
+  .department-card p { font-size: 15px; }
+  .department-card .card-link { margin-top: 14px; min-height: 44px; }
+  .department-card-image { height: 210px; }
+  .about-intro-grid { gap: 24px; }
+  .about-values-grid { margin-top: 28px; }
+  .about-value, .facility-body, .treatment-body, .testimonial-card { padding: 24px; }
+  .treatment-body a, .doctor-info a, .directory-actions .btn { min-height: 44px; }
+  .hospital-footer { padding: 44px 0 24px; }
+  .footer-grid { gap: 24px; }
+  .footer-grid h4 { margin: 0 0 16px; font-size: 20px; }
+  .footer-grid div > a { min-height: 36px; margin-bottom: 6px; }
+  .footer-bottom { margin-top: 26px; }
+  .directory-hero, .booking-heading, .profile-hero { padding: 32px 0; }
+  .directory-hero h1, .booking-heading h1, .profile-content h1 { font-size: clamp(30px, 8vw, 40px); }
+  .doctor-filter-bar { flex-direction: column; }
+  .directory-grid, .profile-grid, .profile-details, .booking-layout, .appointment-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .directory-card { flex-direction: column; }
+  .directory-photo { width: 100%; }
+  .profile-photo { width: min(100%, 340px); justify-self: center; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .booking-form, .booking-review, .appointment-form { padding: 22px; }
+  .booking-form input, .booking-form select, .appointment-form input, .appointment-form select, .appointment-form textarea, .doctor-search input, .doctor-filter-bar select { font-size: 16px; min-height: 48px; }
+  .review-details { grid-template-columns: minmax(80px, .7fr) minmax(0, 1.3fr); font-size: 13px; }
+  .booking-notice { overflow-wrap: anywhere; }
+  .review-buttons .btn { flex: 1 1 160px; justify-content: center; min-height: 48px; padding: 14px; font-size: 14px; }
+  .optional-appointment-token .btn { width: 100%; justify-content: center; min-height: 48px; }
+  .department-hero-grid, .service-grid, .department-care-grid { grid-template-columns: minmax(0, 1fr); }
+  .department-hero-grid { padding-block: 32px; gap: 26px; }
+  .department-hero h1 { font-size: 35px; }
+  .department-hero-photo img { height: auto; aspect-ratio: 4 / 3; border-radius: 20px; }
+  .department-benefits { justify-content: flex-start; gap: 12px; }
+  .department-care-panel { padding: 28px 20px; }
+  .final-cta-content { flex-direction: column; align-items: flex-start; }
+  .mobile-bottom-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px)); background: #fffffff5; backdrop-filter: blur(12px); border-top: 1px solid #dbece6; box-shadow: 0 -5px 24px #064f4b0c; }
+  .mobile-bottom-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 50px; color: #658078; font-size: 11px; font-weight: 600; border-radius: 12px; }
+  .mobile-bottom-nav a.active { background: #e6f6f0; color: #087d74; }
+  .mobile-bottom-nav a:focus-visible { outline: 2px solid #087d74; outline-offset: -2px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* App-style phone interface. */
+.mobile-home-actions, .mobile-about-more { display: none; }
+@media (max-width: 700px) {
+  body { background: #f4f8f7; }
+  .site-header { box-shadow: none; border-bottom: 1px solid #e1ece8; }
+  .site-header .header-main { padding: 13px 0; }
+  .site-header .header-specialties { display: none; }
+  .site-header .brand strong { font-size: 25px; }
+  .site-header .brand small { font-size: 10px; }
+  .site-header .menu-toggle { top: 13px; }
+  html { scroll-padding-top: 100px; }
+  .container { width: calc(100% - 32px); }
+  .section { padding: 28px 0; }
+  .section-heading { text-align: left; margin-bottom: 18px; }
+  .section-heading h2 { font-size: 25px; margin-bottom: 10px; }
+  .section-heading p { font-size: 13px; line-height: 1.6; }
+  .eyebrow { font-size: 9px; letter-spacing: 1.4px; margin-bottom: 9px; }
+  .hero-reference { margin: 16px 16px 0; border-radius: 24px; box-shadow: 0 8px 26px #0c625611; }
+  .hero-reference .hero-grid { width: 100%; min-height: 300px; padding: 25px 20px; display: block; }
+  .hero-reference .hero-content { width: 72%; }
+  .hero-reference .eyebrow { font-size: 8px; padding: 6px 8px; margin-bottom: 12px; }
+  .hero-reference h1 { font-size: clamp(25px, 6.5vw, 34px); line-height: 1.15; margin-bottom: 12px; }
+  .hero-reference h1 br { display: none; }
+  .hero-reference .hero-content > p { font-size: 11px; line-height: 1.65; margin-bottom: 0; }
+  .hero-reference .hero-visual { position: absolute; inset: 0 0 0 30%; margin: 0; height: 100%; }
+  .hero-reference .hero-visual::after { background: linear-gradient(90deg, #eff7f7 0%, #eff7f7e6 26%, #eff7f755 63%, transparent 100%); }
+  .hero-reference .hero-visual img { height: 100%; object-position: 65% center; }
+  .hero-reference .hero-buttons { margin-top: 17px; }
+  .hero-reference .hero-buttons .btn { flex: none; min-height: 40px; padding: 10px 12px; font-size: 10px; gap: 6px; }
+  .hero-reference .hero-buttons .btn svg { width: 15px; }
+  .hero-reference .hero-buttons .btn-outline, .hero-reference .hero-trust { display: none; }
+  .mobile-home-actions { display: block; margin: 24px 16px 8px; }
+  .mobile-home-greeting { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 8px; font-size: 16px; font-weight: 700; }
+  .mobile-home-greeting a { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: #087d74; }
+  .mobile-action-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .mobile-action-grid a { display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; font-size: 10px; font-weight: 600; }
+  .mobile-action-grid a > span { display: grid; place-items: center; width: 55px; height: 55px; border-radius: 18px; color: #087d74; background: white; border: 1px solid #dcece7; box-shadow: 0 4px 12px #064f4b05; }
+  .about-section .section-heading { margin-inline: 0; }
+  .about-intro-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .about-section .about-team-image { width: 100%; max-width: none; border-radius: 20px; }
+  .about-section .about-team-image img { aspect-ratio: auto; width: 100%; height: auto; border-radius: 20px; }
+  .about-copy h3 { font-size: 21px; margin-bottom: 10px; }
+  .about-copy p { font-size: 13px; line-height: 1.75; margin-bottom: 10px; }
+  .about-copy:not(.mobile-expanded) p:nth-of-type(n + 2) { display: none; }
+  .mobile-about-more { display: inline-flex; margin-top: 8px; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #087d74; font-size: 12px; font-weight: 700; }
+  .about-values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .about-value { padding: 16px; border-radius: 16px; }
+  .about-value svg { width: 23px; height: 23px; margin-bottom: 10px; }
+  .about-value h3 { font-size: 18px; margin-bottom: 8px; }
+  .about-value p { font-size: 11px; line-height: 1.7; }
+  .department-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .department-card { padding: 14px; border-radius: 18px; min-width: 0; }
+  .department-card-image { width: calc(100% + 28px); height: 115px; margin: -14px -14px 14px; }
+  .department-card .department-icon { margin-bottom: 8px; }
+  .department-card .department-icon svg { width: 24px; height: 24px; }
+  .department-card h3 { font-size: 18px; line-height: 1.2; margin-bottom: 9px; }
+  .department-card p { font-size: 11px; line-height: 1.6; margin-bottom: 10px; }
+  .department-card .card-link { margin-top: auto; font-size: 10px; gap: 3px; min-height: 40px; }
+  .department-card .card-link svg { width: 14px; flex-shrink: 0; }
+  .treatment-grid, .facilities-grid, .testimonial-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; grid-template-columns: none; overflow-x: auto; gap: 14px; padding: 2px 2px 14px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .treatment-grid > *, .facilities-grid > *, .testimonial-grid > * { scroll-snap-align: start; min-width: 0; }
+  .treatment-body, .facility-body { padding: 18px; }
+  .treatment-body h3, .facility-body h3 { font-size: 21px; margin-bottom: 10px; }
+  .treatment-body p, .facility-body > p { font-size: 12px; line-height: 1.7; }
+  .facility-photo { aspect-ratio: 16 / 10; }
+  .facility-details { gap: 8px; padding-top: 14px; margin-top: 14px; }
+  .facility-details li { font-size: 11px; }
+  .gallery-section .clinic-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gallery-section .clinic-gallery-grid figure { border-radius: 16px; box-shadow: none; }
+  .gallery-section .clinic-gallery-grid img { aspect-ratio: 1 / 1; }
+  .gallery-section .clinic-gallery-grid figcaption { font-size: 11px; padding: 11px 12px; min-height: 54px; }
+  .appointment-intro h2 { font-size: 26px; }
+  .appointment-intro > p { font-size: 13px; margin-bottom: 18px; }
+  .appointment-points { gap: 12px; margin-bottom: 18px; }
+  .appointment-points span { font-size: 12px; }
+  .appointment-intro small { font-size: 11px; }
+  .appointment-form { border-radius: 20px; padding: 20px; }
+  .appointment-form h3 { font-size: 23px; }
+  .appointment-form .btn { width: 100%; justify-content: center; }
+  .patient-happiness { padding: 11px 16px; gap: 12px; flex-direction: row; margin-bottom: 12px; }
+  .patient-happiness strong { font-size: 28px; }
+  .patient-happiness span { font-size: 12px; }
+  .testimonial-card { padding: 22px; }
+  .testimonial-card p { font-size: 13px; }
+  .hospital-footer { margin-top: 12px; padding-top: 28px; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .footer-grid > div:first-child, .footer-grid > div:last-child { grid-column: 1 / -1; }
+  .footer-grid h4 { font-size: 17px; }
+  .footer-grid div > a { font-size: 12px; }
+  .mobile-bottom-nav { left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom, 0px)); padding: 6px; border: 1px solid #d9e9e3; border-radius: 22px; box-shadow: 0 8px 30px #123f4320; }
+  .mobile-bottom-nav a { border-radius: 17px; min-height: 53px; font-size: 10px; gap: 4px; }
+  .mobile-bottom-nav a.active { color: white; background: #087d74; }
+  .directory-hero, .booking-heading, .profile-hero { padding: 26px 0; }
+  .directory-hero h1, .booking-heading h1, .profile-content h1 { font-size: 29px; margin-bottom: 12px; }
+  .directory-hero p, .booking-heading p, .profile-content p { font-size: 13px; }
+  .directory-card { flex-direction: row; border-radius: 18px; }
+  .directory-photo { width: 34%; align-self: center; margin-left: 12px; border-radius: 13px; overflow: hidden; }
+  .directory-info { padding: 16px 12px; }
+  .directory-info h3 { font-size: 18px; margin: 7px 0; }
+  .directory-info p, .directory-info small { font-size: 10px; margin-bottom: 9px; }
+  .directory-actions { gap: 6px; }
+  .directory-actions .btn { font-size: 10px; padding: 8px; min-height: 38px; flex: 1 1 auto; }
+  .directory-actions .btn svg { width: 13px; }
+  .doctor-role { font-size: 9px; letter-spacing: .5px; }
+  .profile-photo { width: 70%; max-width: 240px; border-radius: 22px; }
+  .profile-content { background: white; padding: 22px; border-radius: 20px; }
+  .profile-content h3 { font-size: 19px; }
+  .profile-facts { margin: 18px 0; gap: 12px; }
+  .booking-form, .booking-review, .booking-sidebar, .profile-booking { border-radius: 20px; padding: 20px; }
+  .booking-form h2, .booking-review h2 { font-size: 23px; margin-bottom: 22px; }
+  .review-details dt, .review-details dd { padding: 12px 0; }
+  .booking-sidebar { font-size: 12px; }
+  .department-hero h1 { font-size: 30px; }
+  .department-hero-photo img { border-radius: 20px; }
+  .department-care-panel h2 { font-size: 24px; }
+  .service-card { padding: 22px; }
+}

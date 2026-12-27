@@ -1,0 +1,84 @@
+﻿/* Scoped Patient Experiences carousel. */
+#reviews .reviews-toolbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+#reviews .reviews-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+#reviews .reviews-filters button, #reviews .reviews-motion-toggle { font: inherit; font-size: 12px; min-height: 44px; border: 1px solid #d8e9e3; background: white; color: #426961; padding: 10px 15px; border-radius: 24px; cursor: pointer; }
+#reviews .reviews-filters button[aria-pressed="true"] { background: #087d74; border-color: #087d74; color: white; }
+#reviews .reviews-motion-toggle { display: inline-flex; gap: 6px; align-items: center; flex-shrink: 0; }
+#reviews .reviews-count { color: #71858a; font-size: 12px; margin: 16px 0 12px; }
+#reviews .reviews-viewport { container-type: inline-size; overflow: hidden; touch-action: pan-y; cursor: grab; padding: 8px 0 18px; mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent); }
+#reviews .reviews-track { display: flex; width: max-content; animation: patient-review-scroll var(--review-duration) linear infinite; will-change: transform; }
+#reviews .reviews-group { display: flex; gap: 24px; padding-right: 24px; flex-shrink: 0; }
+#reviews .review-card { width: calc((100cqw - 48px) / 3); flex: 0 0 auto; display: flex; flex-direction: column; padding: 25px; border: 1px solid #dcece5; border-radius: 20px; background: white; box-shadow: 0 5px 18px #064f4b08; user-select: none; }
+#reviews .review-person { display: flex; align-items: center; gap: 12px; }
+#reviews .review-avatar { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 50%; background-image: url('/images/ai-review-avatars.png'); background-size: 1000% 500%; background-color: #e2f3ed; }
+#reviews .review-person strong { font-size: 14px; color: #173f43; }
+#reviews .review-person span:not(.review-avatar) { display: block; margin-top: 4px; font-size: 10px; color: #7b8d87; }
+#reviews .review-quote-icon { margin-left: auto; color: #a6d8d0; flex-shrink: 0; }
+#reviews .review-card-stars { display: flex; gap: 3px; color: #d99b24; margin: 20px 0 14px; }
+#reviews .review-card > p { color: #526974; line-height: 1.8; font-size: 14px; margin: 0 0 22px; }
+#reviews .review-card-footer { margin-top: auto; border-top: 1px solid #e9f1ed; padding-top: 16px; }
+#reviews .review-card-footer strong { color: #087d74; font-size: 12px; }
+#reviews .review-card-footer small { display: block; font-size: 10px; color: #82938b; margin-top: 6px; }
+#reviews .reviews-viewport:focus-visible .reviews-track, #reviews .reviews-viewport.is-paused .reviews-track, #reviews .reviews-viewport.is-dragging .reviews-track { animation-play-state: paused; }
+#reviews .reviews-viewport.is-dragging { cursor: grabbing; }
+#reviews button:focus-visible, #reviews .reviews-viewport:focus-visible { outline: 2px solid #087d74; outline-offset: 3px; }
+@keyframes patient-review-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 950px) and (min-width: 701px) { #reviews .review-card { width: calc((100cqw - 24px) / 2); } }
+@media (max-width: 700px) {
+  #reviews .reviews-toolbar { flex-wrap: wrap; gap: 10px; }
+  #reviews .reviews-filters { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; padding-bottom: 5px; scrollbar-width: thin; }
+  #reviews .reviews-filters button { white-space: nowrap; padding-inline: 12px; font-size: 11px; }
+  #reviews .reviews-group { gap: 16px; padding-right: 16px; }
+  #reviews .review-card { width: 100cqw; padding: 22px; }
+  #reviews .reviews-viewport { mask-image: linear-gradient(90deg, transparent, black 2%, black 98%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, black 2%, black 98%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #reviews .reviews-track { animation: none; will-change: auto; }
+  #reviews .reviews-clone { display: none; }
+  #reviews .reviews-viewport { overflow-x: auto; touch-action: auto; cursor: auto; scroll-snap-type: x mandatory; }
+  #reviews .review-card { scroll-snap-align: start; user-select: text; }
+  #reviews .reviews-motion-toggle { display: none; }
+}
+
+@media (hover: hover) {
+  #reviews .reviews-viewport:hover .reviews-track { animation-play-state: paused; }
+}
+
+/* Patient Experiences highlight. */
+#reviews .patient-happiness {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 26px;
+  margin: 10px 0 22px;
+  border: 1px solid #c4e6dc;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #e5f7f0, #f5fcf9);
+  box-shadow: 0 8px 24px #087d740d;
+}
+#reviews .patient-happiness strong {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: #087d74;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#reviews .patient-happiness span {
+  max-width: 130px;
+  padding-left: 18px;
+  border-left: 1px solid #badfd3;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .3px;
+  color: #235e53;
+}
+@media (max-width: 700px) {
+  #reviews .patient-happiness { padding: 16px 20px; gap: 14px; }
+  #reviews .patient-happiness strong { font-size: 38px; letter-spacing: -1.5px; }
+  #reviews .patient-happiness span { padding-left: 14px; font-size: 13px; max-width: 115px; }
+}
